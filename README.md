@@ -160,6 +160,8 @@ Initial grid with default colors:
 
 Random cells continuously changing colors from server updates:
 
+![alt after picture](after.png)
+
 ---
 
 # Future Improvements
