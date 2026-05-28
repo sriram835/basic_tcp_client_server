@@ -51,7 +51,7 @@ int main() {
 
   std::thread net_thread([]() {
     while (true) {
-      client_connection();
+      //client_connection();
       SDL_Delay(100); // poll server every 100ms
     }
   });

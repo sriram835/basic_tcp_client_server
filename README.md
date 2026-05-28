@@ -152,6 +152,8 @@ Then run the client:
 
 Initial grid with default colors:
 
+![alt before picture](before.png)
+
 ---
 
 # After
