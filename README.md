@@ -21,17 +21,34 @@ The client displays a 10×10 grid where random cells continuously change colors 
 # Project Structure
 
 ```txt
-project/
-│
-├── client/
-│   ├── main.cpp
-│   ├── network.cpp
-│   ├── global.h
-│
-├── server/
-│   ├── server.cpp
-│
-└── README.md
+.
+├── after.png
+├── before.png
+├── README.md
+├── render_client
+│   ├── build
+│   │   ├── client
+│   │   ├── CMakeCache.txt
+│   │   ├── CMakeFiles
+│   │   ├── cmake_install.cmake
+│   │   ├── compile_commands.json
+│   │   ├── libs
+│   │   └── Makefile
+│   ├── CMakeLists.txt
+│   ├── compile_commands.json
+│   ├── include
+│   │   └── global.h
+│   ├── libs
+│   │   └── linux
+│   ├── main.cpp
+│   └── src
+│       ├── change_color.cpp
+│       └── client_connection.cpp
+└── render_server
+    ├── main
+    ├── main.cpp
+    ├── test_client
+    └── test_client.cpp
 ```
 
 ---
@@ -101,21 +118,6 @@ REQUEST v1 random_color
 ## Linux
 
 ### Install SDL2
-
-### Arch Linux
-
-```bash
-sudo pacman -S sdl2
-```
-
-### Ubuntu/Debian
-
-```bash
-sudo apt install libsdl2-dev
-```
-
----
-
 # Compile
 
 ## Server
@@ -127,7 +129,8 @@ g++ server.cpp -o server
 ## Client
 
 ```bash
-g++ main.cpp network.cpp -o client -lSDL2 -pthread
+cmake -S . -B build
+cmake --build build
 ```
 
 ---
@@ -143,7 +146,7 @@ Start the server first:
 Then run the client:
 
 ```bash
-./client
+./build/client
 ```
 
 ---
